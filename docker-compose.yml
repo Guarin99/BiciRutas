@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # SERVICIO 1: La Base de Datos (PostgreSQL + PostGIS)
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: bicirutas_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin           # Usuario maestro
+      POSTGRES_PASSWORD: password123 # Contraseña maestra (cámbiala en producción)
+      POSTGRES_DB: bicirutas_db      # Nombre de la base de datos inicial
+    ports:
+      - "5432:5432"                  # Puerto PC : Puerto Contenedor
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data # Persistencia de datos
+
+  # SERVICIO 2: Interfaz Visual (pgAdmin)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: bicirutas_admin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: root
+    ports:
+      - "5050:80"                    # Accederemos por localhost:5050
+    depends_on:
+      - db

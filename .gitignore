@@ -1,0 +1,26 @@
+# --- SISTEMA ---
+.DS_Store
+Thumbs.db
+
+# --- BACKEND (Python) ---
+backend/venv/
+backend/__pycache__/
+*.pyc
+*.pyo
+backend/.env
+
+# --- FRONTEND (React/Node) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# --- IDE (VS Code) ---
+.vscode/
+.idea/
+
+# --- BASE DE DATOS (Docker) ---
+# ¡IMPORTANTE! Esto evita subir tu base de datos real a GitHub
+postgres_data/

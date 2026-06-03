@@ -1,21 +1,19 @@
 version: '3.8'
 
 services:
-  # SERVICIO 1: La Base de Datos (PostgreSQL + PostGIS)
   db:
     image: postgis/postgis:16-3.4-alpine
     container_name: bicirutas_db
     restart: always
     environment:
-      POSTGRES_USER: admin           # Usuario maestro
-      POSTGRES_PASSWORD: password123 # Contraseña maestra (cámbiala en producción)
-      POSTGRES_DB: bicirutas_db      # Nombre de la base de datos inicial
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: bicirutas_db
     ports:
-      - "5432:5432"                  # Puerto PC : Puerto Contenedor
+      - "5432:5432"
     volumes:
-      - ./postgres_data:/var/lib/postgresql/data # Persistencia de datos
+      - ./postgres_data:/var/lib/postgresql/data
 
-  # SERVICIO 2: Interfaz Visual (pgAdmin)
   pgadmin:
     image: dpage/pgadmin4
     container_name: bicirutas_admin
@@ -24,6 +22,23 @@ services:
       PGADMIN_DEFAULT_EMAIL: admin@admin.com
       PGADMIN_DEFAULT_PASSWORD: root
     ports:
-      - "5050:80"                    # Accederemos por localhost:5050
+      - "5050:80"
     depends_on:
       - db
+
+  backend:
+    build: ./backend
+    container_name: bicirutas_backend
+    restart: always
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./media:/app/media
+    depends_on:
+      - db
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"

@@ -31,7 +31,7 @@ export default function Login() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <span className="text-5xl">🚴</span>
-          <h1 className="text-2xl font-bold text-gray-900 mt-3">Entrar en BiciRutas</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mt-3">Entrar en Offroad La Manchuela</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 space-y-4">

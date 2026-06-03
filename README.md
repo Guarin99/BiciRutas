@@ -1,6 +1,6 @@
-# BiciRutas
+# Offroad La Manchuela
 
-Plataforma de rutas de ciclismo. Sube, descubre y descarga tracks GPX. Una mezcla entre Wikiloc y Strava.
+Plataforma de rutas ciclistas para La Manchuela de Cuenca. Sube, descubre y descarga tracks GPX. Una mezcla entre Wikiloc y Strava.
 
 ## Stack
 
@@ -16,7 +16,7 @@ Plataforma de rutas de ciclismo. Sube, descubre y descarga tracks GPX. Una mezcl
 ## Estructura del proyecto
 
 ```
-BiciRutas/
+offroad-la-manchuela/
 ├── backend/
 │   ├── apps/
 │   │   ├── users/       # Perfiles y autenticación

@@ -1,6 +1,6 @@
 """
 Importa rutas ciclistas de OpenStreetMap (Overpass API) para la comarca
-de La Manchuela de Cuenca y las carga en la base de datos de BiciRutas.
+de La Manchuela de Cuenca y las carga en la base de datos de Offroad La Manchuela.
 
 Uso:
     python manage.py import_osm_routes
@@ -38,7 +38,7 @@ out geom;
 """.format(bbox=BBOX)
 
 OVERPASS_HEADERS = {
-    'User-Agent': 'BiciRutas/1.0 (bicirutas@manchuela.es)',
+    'User-Agent': 'OffroadLaManchuela/1.0 (info@offroadlamanchuela.es)',
 }
 
 DIFFICULTY_MAP = {
@@ -138,10 +138,10 @@ class Command(BaseCommand):
                 raise CommandError(f'Usuario "{username}" no existe')
         else:
             author, created = User.objects.get_or_create(
-                username='bicirutas_osm',
+                username='offroad_osm',
                 defaults={
-                    'email': 'osm@bicirutas.es',
-                    'first_name': 'BiciRutas',
+                    'email': 'osm@offroadlamanchuela.es',
+                    'first_name': 'Offroad',
                     'last_name': 'OSM',
                     'is_active': True,
                 }

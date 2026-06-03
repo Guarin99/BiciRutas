@@ -1,6 +1,7 @@
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getRoute, toggleLike, downloadRoute, getComments, addComment } from '../api/routes'
+import client from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import MapView from '../components/MapView'
 import { useState } from 'react'
@@ -9,6 +10,7 @@ export default function RouteDetail() {
   const { id } = useParams()
   const { user } = useAuth()
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
   const [comment, setComment] = useState('')
 
   const { data: route, isLoading } = useQuery({
@@ -26,6 +28,15 @@ export default function RouteDetail() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['route', id] }),
   })
 
+  const deleteMutation = useMutation({
+    mutationFn: () => client.delete(`/routes/${id}/`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['routes'] })
+      queryClient.invalidateQueries({ queryKey: ['my-routes'] })
+      navigate('/')
+    },
+  })
+
   const commentMutation = useMutation({
     mutationFn: () => addComment(id, comment),
     onSuccess: () => {
@@ -37,17 +48,34 @@ export default function RouteDetail() {
   if (isLoading) return <div className="flex items-center justify-center h-64 text-gray-400">Cargando ruta...</div>
   if (!route) return <div className="text-center py-16 text-gray-400">Ruta no encontrada</div>
 
-  const coords = route.track?.coordinates
+  const isOwner = user && route.author?.id === user.pk
+
+  const handleDelete = () => {
+    if (confirm('¿Eliminar esta ruta? Esta acción no se puede deshacer.')) {
+      deleteMutation.mutate()
+    }
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 mb-1">{route.title}</h1>
-        <p className="text-gray-500 text-sm">por {route.author?.username} · {new Date(route.created_at).toLocaleDateString('es-ES')}</p>
+      <div className="flex items-start justify-between mb-6">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-1">{route.title}</h1>
+          <p className="text-gray-500 text-sm">por {route.author?.username} · {new Date(route.created_at).toLocaleDateString('es-ES')}</p>
+        </div>
+        {isOwner && (
+          <button
+            onClick={handleDelete}
+            disabled={deleteMutation.isPending}
+            className="text-sm text-red-500 border border-red-200 px-3 py-1.5 rounded-lg hover:bg-red-50 transition disabled:opacity-50"
+          >
+            Eliminar ruta
+          </button>
+        )}
       </div>
 
       <div className="mb-6">
-        <MapView coordinates={coords} />
+        <MapView coordinates={route.coordinates} />
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
@@ -79,7 +107,7 @@ export default function RouteDetail() {
         >
           ⬇️ Descargar GPX
         </button>
-        {user && (
+        {user && !isOwner && (
           <button
             onClick={() => likeMutation.mutate()}
             className="flex items-center gap-2 border border-gray-200 px-5 py-2.5 rounded-lg font-medium hover:bg-gray-50 transition text-sm"

@@ -17,20 +17,32 @@ class RouteListSerializer(serializers.ModelSerializer):
 
 class RouteDetailSerializer(serializers.ModelSerializer):
     author = UserSerializer(read_only=True)
+    coordinates = serializers.SerializerMethodField()
+
+    def get_coordinates(self, obj):
+        if obj.track:
+            return [list(c) for c in obj.track.coords]
+        return []
 
     class Meta:
         model = Route
-        fields = '__all__'
-        read_only_fields = ['author', 'likes_count', 'downloads_count', 'track', 'start_point', 'end_point']
+        fields = [
+            'id', 'author', 'title', 'description', 'difficulty',
+            'gpx_file', 'coordinates', 'distance_km', 'elevation_gain_m',
+            'elevation_loss_m', 'max_elevation_m', 'min_elevation_m',
+            'estimated_duration_min', 'is_public', 'cover_image', 'tags',
+            'likes_count', 'downloads_count', 'created_at', 'updated_at',
+        ]
 
 
 class RouteCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Route
         fields = [
-            'title', 'description', 'difficulty', 'gpx_file',
+            'id', 'title', 'description', 'difficulty', 'gpx_file',
             'is_public', 'cover_image', 'tags',
         ]
+        read_only_fields = ['id']
 
     def create(self, validated_data):
         import gpxpy

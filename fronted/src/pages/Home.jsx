@@ -5,7 +5,7 @@ import RouteCard from '../components/RouteCard'
 export default function Home() {
   const { data: routes = [], isLoading, error } = useQuery({
     queryKey: ['routes'],
-    queryFn: getRoutes,
+    queryFn: () => getRoutes(),
   })
 
   return (

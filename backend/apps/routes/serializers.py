@@ -1,5 +1,4 @@
 from rest_framework import serializers
-from rest_framework_gis.serializers import GeoFeatureModelSerializer
 from .models import Route, Like, Comment
 from apps.users.serializers import UserSerializer
 

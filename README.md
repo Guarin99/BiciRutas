@@ -103,13 +103,20 @@ docker exec -it bicirutas_backend python manage.py createsuperuser
 - [ ] Notificaciones
 
 ### Frontend Web
-- [ ] Layout base y navegación
-- [ ] Mapa interactivo (MapLibre/Leaflet)
-- [ ] Listado de rutas
-- [ ] Detalle de ruta con track en mapa
-- [ ] Formulario de subida GPX
-- [ ] Autenticación (login / registro)
-- [ ] Perfil de usuario
+- [x] Layout base y navegación (Navbar, rutas protegidas)
+- [x] Mapa interactivo con Leaflet
+- [x] Listado de rutas públicas
+- [x] Detalle de ruta con track en mapa y estadísticas
+- [x] Subida de GPX con parseo automático
+- [x] Descarga de GPX
+- [x] Likes y comentarios
+- [x] Eliminar ruta (solo autor)
+- [x] Autenticación: login y registro por email
+- [x] Perfil de usuario con sus rutas
+- [ ] Filtros en el listado (dificultad, distancia)
+- [ ] OAuth social (Google, Strava, Apple) en el frontend
+- [ ] Editar perfil (bio, avatar, ubicación)
+- [ ] Página de usuario público
 
 ### Mobile (React Native)
 - [ ] Configuración inicial
